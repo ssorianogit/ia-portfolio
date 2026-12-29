@@ -42,3 +42,7 @@ Keep clips under about 10 seconds and 3 MB.
 ## Never publish
 
 Firewall configs and keys, `secrets.yaml`, vendor firmware dumps, IPTV lists, anything from private employer repositories.
+
+## License
+
+The code and text are MIT licensed (see `LICENSE`). The photographs, videos and drawings under `public/media` are not covered by it. The EleksTube entry shows fan art of characters owned by their respective rights holders.
