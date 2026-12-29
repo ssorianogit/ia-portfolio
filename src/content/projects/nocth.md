@@ -60,6 +60,22 @@ One problem is still open: the app uses more CPU than a pet should, about 7% rig
 
 **Cost.** My usage dashboard recorded the whole project as one session: about 25.7 USD and 91.6 million tokens. The model was Claude, most likely Sonnet 5.5, but I did not keep a per-session model record. The figure comes from a snapshot taken in late November, after the build ended on 11 November.
 
+## Iterations
+
+**Design.** The first version was judged lifeless and was redrawn with rounder, cuter shapes. After that came smaller size, fewer frames per second when idle, more speech, outfits that rotate and a menu on double click. The Bender costume went through 28 messages and was reviewed from screenshots each time. Some attempts were worse than the one before and I went back to an earlier one.
+
+**Functionality.** It started as a pet that compresses files. Dizzy and parachute came next, then simple questions such as the time, then hats and costumes. I then asked the assistant what else would be useful and picked from its ideas (dancing and perching on windows among them), added a screenshot and later a way to quit.
+
+**Code quality and QA.**
+
+- In the first hours I asked for the dead code to be cleaned out.
+- The app has end-to-end self tests that use synthetic mouse events (menu, timer, file drop, zip, perch, dance), and one that watches the mood under real CPU load.
+- Every mood, every outfit and the menu pages can be rendered to a contact sheet from the command line, which is how the drawing was reviewed without running the app. The two sheets in the Media section come from there.
+- I asked why the app uses so much CPU. The answer is in the README with the numbers, and so is the part that was not verified on a real desktop: the low disk warning, offline detection and real screen capture.
+- The `leaks` tool found about 20 KB, so the memory growth is retained SwiftUI allocations rather than leaks. The cause of the growth is still unknown.
+
+**Review on review.** The pattern was to build, look at it on screen, check it with the self tests where they exist, and then write the README. The README is the last review: it lists what the earlier ones could not cover.
+
 ## Media
 
 The clip is a 20 second screen recording of my Mac, cropped to follow the robot. It falls with its parachute, gets picked up, opens its menu (weather, time, dress up, timer, screenshot, nap) and changes costume: Bender, the default robot, cat, pirate, and Bender again with a party hat. I did not drop a file on it in this take, so file compression is not shown.

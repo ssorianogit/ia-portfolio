@@ -33,6 +33,20 @@ The theme is fan art of One Piece characters, among them Chopper, Luffy in Gear 
 
 Gemini also generated the video in the Media section, from a still of a phone recording of the clock.
 
+## Iterations
+
+**Design.** The ten digit images went through trial and error, and keeping one style across ten images was the slow part. A few of them still differ from the rest. The final check was on the clock, cycling through the themes with the mode button.
+
+**Functionality.** Flashing the filesystem failed at higher speeds with `Invalid head of packet`, so the upload speed is pinned to 115200. Two more things were learned the hard way and are in the README: the colours come out swapped if the BMP is written as BGR, and a theme does not appear in the cycle unless each line of `clockfaces.txt` ends in a newline.
+
+**Code quality and QA.**
+
+- The conversion started as a loop in the README and is now a script. I checked that it reproduces my original ten BMP files with zero pixel difference, and it prints the format of each file after converting (`135x240, TrueColor, 8-bit, compression=None`).
+- The original firmware is dumped before anything is flashed.
+- The repository was checked from a fresh clone before publishing, for the Wi-Fi password and the clock's MAC address, and neither is in it. That check also caught a dead link in the README (a community theme repository that no longer exists), which was removed.
+
+**Review on review.** The images came from ChatGPT, the conversion was checked against its format, the script against my first output, the clock by looking at it, and the repository against a clean clone. Few iterations are documented for this project, because the work was done in May and no transcript survives, so this section only lists what I could check.
+
 ## Media
 
 The clip is a Gemini-generated video, made from one still of my own recording of the clock (the digits are the real ones, 19:01:27). Gemini kept the digits and added the slow camera move, but it also invented a black studio background and simplified the tubes. Two of its dissolves left ghosted double digits, so I cut them out and joined the clean parts, which is why the camera jumps twice. It is a render of the clock, not footage of it, so the clip carries a label.

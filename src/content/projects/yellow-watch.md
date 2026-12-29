@@ -44,3 +44,15 @@ One working session of about an hour (17 November 2026): 31 prompts from me, 85 
 **Not solved.** Why the first request after boot fails or never fires is still undiagnosed. The assistant's hypothesis (an unstable network right after time sync) is unconfirmed. The clock recovers by itself in one to two minutes, so I left it.
 
 **Last step.** I asked for the documentation, which became this project's README: how it works, how to build, upload and change things.
+
+## Iterations
+
+**Design.** The first request was two pages, the time and the weather, in the dot-matrix style of a reference image. The look was judged on the clock itself and page by page, not on a mockup: "looks good", "perfect", and "all ok" at the end. Then I asked for more: a forecast page with the next three days instead of only today.
+
+**Functionality.** Pages were added in rounds. After I asked what else the clock could show, the assistant proposed ideas and I approved the ones I wanted: rain, sun and moon, air quality and world clocks. Then came small changes, each one a new upload: London out and Atlanta in, a countdown page for GTA 6, and New York out once its data was in.
+
+**Code quality.** The limit is memory. The ESP8266 has about 80 KB of RAM, and the build uses 44% of static RAM and 46% of flash, leaving 20 to 25 KB of free heap at runtime. HTTPS is switched off to save RAM and flash, so only HTTP endpoints work. The device's web page shows `Heap free` and `Heap max block`, and the README sets a rule: if the largest free block drops below roughly 10 KB during a fetch, expect failures. Every weather fetch writes its HTTP status, body size, free heap and parse result to the log, a habit that came out of the "no data" bug.
+
+**QA.** There are no automated tests. The checks were done on the device: after each upload I looked at every page, and at the end I switched the clock off and on to see that everything came back. After an "all ok" it showed "no data" again, and it recovered on its own. That is the open problem described above. The README also says what was not tested: the way back to the stock firmware.
+
+**Review on review.** The assistant could compile but not see the screen. Each change had two reviews it could not do alone: my look at the device and the log lines the device produced. When a page showed no data, the next step was to measure with the logs, not to guess.
