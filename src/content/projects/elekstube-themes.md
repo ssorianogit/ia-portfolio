@@ -31,6 +31,8 @@ The theme is fan art of One Piece characters, among them Chopper, Luffy in Gear 
 
 ![The ten digits of the Gear5Luffy theme](/media/elekstube/gear5-digits.webp)
 
+Gemini also generated the video in the Media section, from a still of a phone recording of the clock.
+
 ## Media
 
-The clip shows the clock booting and then stepping through its installed themes with the mode button.
+The clip is a Gemini-generated video, made from one still of my own recording of the clock (the digits are the real ones, 19:01:27). Gemini kept the digits and added the slow camera move, but it also invented a black studio background and simplified the tubes. Two of its dissolves left ghosted double digits, so I cut them out and joined the clean parts, which is why the camera jumps twice. It is a render of the clock, not footage of it, so the clip carries a label.
