@@ -1,0 +1,45 @@
+---
+// Cross-fades a set of same-framed photos, with a caption that follows the current frame.
+// Frame 0 is the base layer; later frames fade in on top and all drop out together at the end,
+// so the loop closes on frame 0 without a dip.
+interface Frame { src: string; label: string }
+interface Props { frames: Frame[]; mode?: 'hover' | 'always'; title: string }
+const { frames, mode = 'always', title } = Astro.props;
+
+const n = frames.length;
+const slot = 100 / n;
+const seconds = n * 2.6;
+const f = (v: number) => +v.toFixed(3);
+
+let css = '';
+for (let k = 1; k < n; k++) {
+  const start = k * slot;
+  css += `@keyframes cy-img-${k}{0%,${f(start - 0.01)}%{opacity:0}${f(start + 1.6)}%,97.5%{opacity:1}100%{opacity:0}}`;
+}
+for (let k = 0; k < n; k++) {
+  const a = k * slot, b = (k + 1) * slot;
+  css += k === 0
+    ? `@keyframes cy-lb-0{0%{opacity:1}${f(b - 0.5)}%{opacity:1}${f(b + 0.5)}%{opacity:0}99.5%{opacity:0}100%{opacity:1}}`
+    : `@keyframes cy-lb-${k}{0%,${f(a - 0.01)}%{opacity:0}${f(a + 1)}%,${f(b - 0.5)}%{opacity:1}${f(b + 0.5)}%,100%{opacity:0}}`;
+}
+---
+<Fragment set:html={`<style>${css}</style>`} />
+<div class:list={['cy', mode]} style={`--dur:${seconds}s`} role="img" aria-label={`${title}: ${frames.map((x) => x.label).join(', ')}`}>
+  {frames.map((fr, k) => <img src={fr.src} alt="" loading={k === 0 ? 'eager' : 'lazy'} style={`--an:cy-img-${k}`} />)}
+  {frames.map((fr, k) => <span class="lb" style={`--an:cy-lb-${k}`}>{String(k + 1).padStart(2, '0')}/{String(n).padStart(2, '0')} · {fr.label}</span>)}
+</div>
+
+<style>
+  .cy { position: relative; width: 100%; height: 100%; }
+  .cy img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(0,0,0,.35)); }
+  .cy img:not(:first-of-type) { opacity: 0; }
+  .lb { position: absolute; left: 10px; bottom: 6px; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--ac, var(--hi)); opacity: 0; }
+  .lb:first-of-type { opacity: 1; }
+  .cy.always img:not(:first-of-type), .cy.always .lb { animation: var(--an) var(--dur) linear infinite both; }
+  :global(.it:hover) .cy.hover img:not(:first-of-type), :global(.it:hover) .cy.hover .lb { animation: var(--an) var(--dur) linear infinite both; }
+  @media (prefers-reduced-motion: reduce) {
+    .cy img, .lb { animation: none !important; }
+    .cy img:not(:first-of-type), .lb:not(:first-of-type) { opacity: 0 !important; }
+    .lb:first-of-type { opacity: 1 !important; }
+  }
+</style>

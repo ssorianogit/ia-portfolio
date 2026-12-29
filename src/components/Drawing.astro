@@ -1,0 +1,139 @@
+---
+// Technical drawing per project, a placeholder for a photo. Unknown slugs get a generated one.
+interface Props { seed: string; pending?: boolean }
+const { seed, pending = true } = Astro.props;
+
+let h = 0;
+for (const c of seed) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+const shape = h % 2 ? 'rect' : 'circle';
+const step = 10 + ((h >> 3) % 3) * 3;
+const wobble = ((h >> 5) % 9) + 6;
+const rings = Array.from({ length: 3 + (h % 4) }, (_, k) => ({
+  r: 18 + k * step, cx: 170 + Math.sin((h % 7) + k) * wobble, dashed: k % 2 === 1,
+}));
+
+// yellow-watch: a crescent moon on a dot-matrix grid
+const dots: { x: number; y: number; lit: boolean }[] = [];
+for (let x = 124; x <= 216; x += 6)
+  for (let y = 39; y <= 131; y += 6) {
+    const inMoon = Math.hypot(x - 168, y - 85) <= 38 && Math.hypot(x - 183, y - 79) > 31;
+    dots.push({ x, y, lit: inMoon });
+  }
+---
+<svg viewBox="0 0 340 170" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+  <line x1="0" y1="85" x2="340" y2="85" class="axis" />
+  <line x1="170" y1="0" x2="170" y2="170" class="axis" />
+
+  {seed === 'nocth' && (<g transform="translate(170 88) scale(1.25) translate(-170 -88)">
+    <circle cx="170" cy="88" r="46" class="ln dsh" />
+    <circle cx="170" cy="88" r="36" class="ln" />
+    <line x1="170" y1="52" x2="170" y2="36" class="ln" />
+    <circle cx="170" cy="31" r="5" class="ln hi" />
+    <circle cx="157" cy="83" r="5" class="ln" />
+    <circle cx="183" cy="83" r="5" class="ln" />
+    <path d="M155 100 Q170 112 185 100" class="ln" fill="none" />
+    <rect x="248" y="58" width="28" height="34" class="ln dsh" />
+    <path d="M246 76 H222" class="ln hi" />
+    <path d="M228 71 L221 76 L228 81" class="ln hi" fill="none" />
+    <text x="248" y="106" class="tx">DROP</text>
+  </g>)}
+
+  {seed === 'yellow-watch' && (<>
+    <rect x="118" y="33" width="104" height="104" class="ln" />
+    {dots.map((d) => <circle cx={d.x} cy={d.y} r={d.lit ? 2.3 : 1} class={d.lit ? 'fh' : 'fd'} />)}
+    <line x1="118" y1="22" x2="222" y2="22" class="ln" />
+    <text x="152" y="18" class="tx">240 PX</text>
+    <line x1="232" y1="33" x2="232" y2="137" class="ln" />
+    <text x="238" y="88" class="tx">240</text>
+  </>)}
+
+  {seed === 'elekstube-themes' && (<>
+    {[1, 2, 3, 4, 5, 6].map((n, i) => (<>
+      <rect x={48 + i * 42} y="36" width="34" height="66" class="ln" />
+      <rect x={52 + i * 42} y="40" width="26" height="58" class="ln dsh" />
+      <text x={59 + i * 42} y="78" class="dg">{n}</text>
+    </>))}
+    <rect x="40" y="106" width="260" height="10" class="ln" />
+    <line x1="48" y1="26" x2="82" y2="26" class="ln" />
+    <text x="46" y="20" class="tx">135 x 240</text>
+  </>)}
+
+  {seed === 'platform-notes-site' && (<>
+    <rect x="80" y="22" width="180" height="124" class="ln" />
+    <line x1="80" y1="38" x2="260" y2="38" class="ln" />
+    <circle cx="90" cy="30" r="2.5" class="ln" /><circle cx="99" cy="30" r="2.5" class="ln" /><circle cx="108" cy="30" r="2.5" class="ln" />
+    {[0, 1, 2].map((c) => (<>
+      <rect x={90 + c * 58} y="46" width="50" height="92" class="ln dsh" />
+      <rect x={95 + c * 58} y="53" width="40" height="14" class="ln" />
+      {c < 2 && <rect x={95 + c * 58} y="73" width="40" height="14" class="ln" />}
+    </>))}
+    <rect x="153" y="73" width="40" height="14" class="ln hi" transform="rotate(-6 173 80)" />
+  </>)}
+
+  {seed === 'home-network' && (<>
+    <ellipse cx="170" cy="26" rx="34" ry="12" class="ln" />
+    <text x="157" y="29" class="tx">WAN</text>
+    <line x1="170" y1="38" x2="170" y2="62" class="ln" />
+    <rect x="140" y="62" width="60" height="32" class="ln hi" />
+    <text x="154" y="82" class="tx hit">PFSENSE</text>
+    <path d="M150 94 L90 124 M170 94 V124 M190 94 L250 124" class="ln" fill="none" />
+    <rect x="68" y="124" width="44" height="22" class="ln" />
+    <rect x="148" y="124" width="44" height="22" class="ln dsh" />
+    <rect x="228" y="124" width="44" height="22" class="ln" />
+    <text x="206" y="62" class="tx">DNS :53</text>
+  </>)}
+
+  {seed === 'ai-readiness-skills' && (<>
+    <rect x="84" y="18" width="172" height="134" class="ln" />
+    {[0, 1, 2, 3].map((i) => (<>
+      <rect x="96" y={32 + i * 22} width="10" height="10" class={i === 2 ? 'ln hi' : 'ln'} />
+      <line x1="116" y1={37 + i * 22} x2={116 + [110, 78, 94, 60][i]} y2={37 + i * 22} class="ln" />
+    </>))}
+    <polyline points="100,138 140,130 180,132 220,114 244,100" class="ln dsh" fill="none" />
+    <text x="214" y="96" class="tx hit">+20%</text>
+  </>)}
+
+  {seed === 'plugin-marketplace' && (<g transform="translate(170 85) scale(1.2) translate(-170 -85)">
+    <rect x="88" y="78" width="72" height="52" class="ln" />
+    <rect x="160" y="78" width="72" height="52" class="ln" />
+    <circle cx="124" cy="78" r="6" class="ln" /><circle cx="196" cy="78" r="6" class="ln" />
+    <rect x="124" y="16" width="72" height="40" class="ln hi dsh" />
+    <path d="M160 58 V72" class="ln hi" />
+    <path d="M154 66 L160 73 L166 66" class="ln hi" fill="none" />
+    <text x="240" y="108" class="tx">PLUGIN</text>
+  </g>)}
+
+  {seed === 'internal-docs-portal' && (<>
+    <path d="M52 52 H112 L104 130 H60 Z" class="ln" fill="none" />
+    <ellipse cx="82" cy="52" rx="30" ry="7" class="ln" />
+    <text x="62" y="96" class="tx">BUCKET</text>
+    <path d="M118 90 H150" class="ln hi" /><path d="M144 85 L151 90 L144 95" class="ln hi" fill="none" />
+    <rect x="168" y="46" width="48" height="62" class="ln dsh" />
+    <rect x="160" y="40" width="48" height="62" class="ln" />
+    <line x1="168" y1="54" x2="200" y2="54" class="ln" /><line x1="168" y1="64" x2="200" y2="64" class="ln" /><line x1="168" y1="74" x2="188" y2="74" class="ln" />
+    <path d="M222 90 H250" class="ln hi" /><path d="M244 85 L251 90 L244 95" class="ln hi" fill="none" />
+    <rect x="254" y="58" width="58" height="64" class="ln" />
+    <line x1="254" y1="70" x2="312" y2="70" class="ln" />
+  </>)}
+
+  {!['nocth','yellow-watch','elekstube-themes','platform-notes-site','home-network','ai-readiness-skills','plugin-marketplace','internal-docs-portal'].includes(seed) && rings.map(({ r, cx, dashed }) =>
+    shape === 'circle'
+      ? <circle cx={cx} cy="85" r={r} class:list={['ln', { dsh: dashed }]} />
+      : <rect x={cx - r} y={85 - r * 0.6} width={r * 2} height={r * 1.2} class:list={['ln', { dsh: dashed }]} />,
+  )}
+
+  {pending && <text x="10" y="162" class="tx">PHOTO PENDING</text>}
+</svg>
+
+<style>
+  svg { width: 100%; height: 100%; display: block; }
+  .axis { stroke: var(--dim); stroke-dasharray: 8 4 2 4; opacity: .5; }
+  .ln { fill: none; stroke: rgba(255, 255, 255, .85); stroke-width: 1.2; }
+  .dsh { stroke-dasharray: 4 3; }
+  .hi { stroke: var(--ac, var(--hi)); }
+  .fh { fill: var(--ac, var(--hi)); }
+  .fd { fill: rgba(255, 255, 255, .35); }
+  .tx { fill: rgba(255,255,255,.75); font-size: 10px; font-family: var(--mono); letter-spacing: .06em; }
+  .tx.hit { fill: var(--ac, var(--hi)); }
+  .dg { fill: var(--ac, var(--hi)); font-size: 26px; font-family: var(--head); font-weight: 700; }
+</style>
