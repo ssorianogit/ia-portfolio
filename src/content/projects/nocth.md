@@ -9,15 +9,40 @@ draft: false
 links:
   - { label: Source code on GitHub, url: "https://github.com/ssorianogit/nocth" }
 cover: nocth/cover.webp
+video: { src: /media/nocth/clip.mp4, poster: nocth/clip-poster.webp }
 ---
 A round robot that lives on top of your windows. It is the whole interface: no Dock icon, no menu bar. Double click it for a bubble menu (weather, time, dress up, timer, screenshot, nap).
 
 ## What it does
 
-- Reacts to the system: dances while audio plays, gets stressed when CPU stays above 80% for 8 seconds and names the busiest process, warns on low battery and low disk.
-- Has moods and energy: it gets sleepy, falls asleep, gets dizzy when shaken, opens a parachute when thrown.
-- Compresses files dropped on it: images (JPEG, HEIC), videos (HEVC up to 1920x1080), zip and unzip. It keeps a result only if it is smaller by a minimum margin.
-- Perches on the top edge of other windows and follows them.
+**Things you can ask it** (double click it, or right click, for the bubble menu):
+
+- **Weather** for a saved city, from Open-Meteo, no API key.
+- **Time.**
+- **Timer** of 5, 15 or 25 minutes, or a Pomodoro (25 minutes of work, 5 of break). It announces when time is up.
+- **Screenshot** of an area, a window or the whole screen, saved to your screenshot folder or copied to the clipboard only.
+- **Nap**, which sends it to sleep.
+- **Dress up:** a random look, 8 hats (party, top, wizard, beanie, crown, santa, chef, propeller) and 6 costumes (cat, bunny, pirate, superhero, astronaut, Bender). It can also change its look on its own every few minutes.
+- **Stats**, the bytes it has saved so far.
+
+**Files you drop on it:** it offers the actions that make sense for the file type and runs the default one after 8 seconds.
+
+- Recompresses images (JPEG, HEIC) and videos (HEVC, up to 1920x1080), and keeps the result only if it is smaller by a minimum margin.
+- Zips and unzips.
+- Can move the originals to the Trash after compressing.
+
+**What it does on its own**, through 12 moods (neutral, happy, sad, sleepy, asleep, surprised, curious, busy, dizzy, floating, dancing, stressed):
+
+- **Dances** while your Mac is playing audio.
+- **Sleeps:** its energy drains until it falls asleep, and it also goes to sleep after 5 minutes idle with no audio. Compressing a file counts as a meal, and interacting wakes it.
+- **Gets dizzy** if you shake it hard, and **opens a parachute** if you throw it or drop it from a height.
+- **Perches** on the top edge of other windows and follows them. If the window moves away, it falls.
+- **Gets sad** after about 5 minutes without interaction, or when the network has been offline for more than 5 seconds.
+- **Gets stressed** when the CPU stays above 80% for 8 seconds, and names the process using the most.
+- **Warns** about low battery (20% and not charging) and low free disk space (under 10 GB).
+- **Talks:** a random line every 20 to 45 seconds, depending on the time of day, its outfit and the battery.
+
+Dancing, perching and changing looks can each be turned off.
 
 ## How it works
 
@@ -37,7 +62,9 @@ One problem is still open: the app uses more CPU than a pet should, about 7% rig
 
 ## Media
 
-There is no screen recording yet. These two sheets are rendered by the app itself with its `--snapshot` flags, so they show the real drawing code and nothing retouched.
+The clip is a 20 second screen recording of my Mac, cropped to follow the robot. It falls with its parachute, gets picked up, opens its menu (weather, time, dress up, timer, screenshot, nap) and changes costume: Bender, the default robot, cat, pirate, and Bender again with a party hat. I did not drop a file on it in this take, so file compression is not shown.
+
+The two sheets below are rendered by the app itself with its `--snapshot` flags, so they show the real drawing code and nothing retouched.
 
 Every mood:
 
