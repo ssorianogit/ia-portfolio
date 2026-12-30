@@ -20,6 +20,8 @@ const projects = defineCollection({
     cycle: z.array(z.object({ src: z.string(), label: z.string() })).optional(),
     // Short clip for the lightbox (web-friendly mp4/webm in public/media). Beats `cycle`.
     video: z.object({ src: z.string(), poster: z.string().optional() }).optional(),
+    // Screenshots shown as a thumbnail grid under the text; a click opens a lightbox that steps through them.
+    gallery: z.array(z.object({ src: z.string(), title: z.string(), caption: z.string().optional() })).optional(),
     // Drafts render in dev only; the production build skips them.
     draft: z.boolean().default(true),
   }),

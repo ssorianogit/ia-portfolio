@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Drawing from '../../components/Drawing.astro';
 import Cycle from '../../components/Cycle.astro';
+import Gallery from '../../components/Gallery.astro';
 import { getProjects, accentFor, lightboxFor } from '../../lib/projects';
 
 export async function getStaticPaths() {
@@ -39,6 +40,7 @@ const d = project.data;
       </div>
       <div class="prose"><Content /></div>
     </div>
+    {d.gallery && <Gallery items={d.gallery} />}
   </article>
 </Base>
 

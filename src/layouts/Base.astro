@@ -31,7 +31,7 @@ const { title, description = 'Things I build with AI: apps, firmware, hardware a
   // Lightbox: a cover with data-lightbox opens in a dialog (video, the animated frame loop, or the photo).
   const dlg = document.createElement('dialog');
   dlg.className = 'lbx';
-  dlg.innerHTML = '<div class="lbx-bar"><span class="lbx-title"></span><button class="lbx-x" type="button" aria-label="Close">✕ ESC</button></div><div class="lbx-body"></div>';
+  dlg.innerHTML = '<div class="lbx-bar"><span class="lbx-title"></span><button class="lbx-x" type="button" aria-label="Close">✕ ESC</button></div><div class="lbx-stage"><div class="lbx-body"></div><button class="lbx-nav lbx-prev" type="button" aria-label="Previous">‹</button><button class="lbx-nav lbx-next" type="button" aria-label="Next">›</button></div><div class="lbx-cap"></div>';
   document.body.appendChild(dlg);
   const body = dlg.querySelector<HTMLElement>('.lbx-body')!;
   const title = dlg.querySelector<HTMLElement>('.lbx-title')!;
@@ -73,7 +73,40 @@ const { title, description = 'Things I build with AI: apps, firmware, hardware a
   });
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
   dlg.querySelector('.lbx-x')!.addEventListener('click', () => dlg.close());
-  dlg.addEventListener('close', () => body.replaceChildren());
+  // Gallery: the thumbnails of one .gal grid, with arrows, a counter and the keyboard.
+  type GalItem = { src: string; title: string; caption: string };
+  let gal: GalItem[] = [];
+  let gi = 0;
+  const cap = dlg.querySelector<HTMLElement>('.lbx-cap')!;
+  const pad2 = (n: number) => String(n).padStart(2, '0');
+  const showGal = (i: number) => {
+    gi = (i + gal.length) % gal.length;
+    const it = gal[gi];
+    const img = document.createElement('img');
+    img.src = it.src;
+    img.alt = it.title;
+    body.replaceChildren(img);
+    title.textContent = `${pad2(gi + 1)}/${pad2(gal.length)} · ${it.title}`;
+    cap.textContent = it.caption;
+    new Image().src = gal[(gi + 1) % gal.length].src;
+  };
+  document.addEventListener('click', (e) => {
+    const el = (e.target as Element).closest<HTMLElement>('[data-gal]');
+    if (!el) return;
+    gal = [...el.closest('.gal')!.querySelectorAll<HTMLElement>('[data-gal]')].map((b) => ({ src: b.dataset.src!, title: b.dataset.title!, caption: b.dataset.caption ?? '' }));
+    dlg.dataset.kind = 'gallery';
+    dlg.style.setProperty('--ac', getComputedStyle(el).getPropertyValue('--ac') || '#ffd54a');
+    showGal(Number(el.dataset.gal));
+    dlg.showModal();
+  });
+  dlg.querySelector('.lbx-prev')!.addEventListener('click', () => showGal(gi - 1));
+  dlg.querySelector('.lbx-next')!.addEventListener('click', () => showGal(gi + 1));
+  dlg.addEventListener('keydown', (e) => {
+    if (dlg.dataset.kind !== 'gallery') return;
+    if (e.key === 'ArrowLeft') showGal(gi - 1);
+    if (e.key === 'ArrowRight') showGal(gi + 1);
+  });
+  dlg.addEventListener('close', () => { body.replaceChildren(); cap.textContent = ''; });
 </script>
 
 <script>
@@ -150,7 +183,16 @@ const { title, description = 'Things I build with AI: apps, firmware, hardware a
   .lbx-x { background: none; border: 1px solid var(--dim); color: #fff; font: inherit; padding: 2px 10px; cursor: pointer; }
   .lbx-x:hover { background: #fff; color: var(--bp); }
   .lbx-body { background: #06183f; display: grid; place-items: center; }
-  .lbx-body video, .lbx-body > img { display: block; width: 100%; max-height: calc(92vh - 50px); object-fit: contain; }
+  .lbx-body video,   .lbx-body > img { display: block; width: 100%; max-height: calc(92vh - 50px); object-fit: contain; }
+  .lbx[data-kind="gallery"] .lbx-body > img { max-height: calc(92vh - 120px); }
+  .lbx-stage { position: relative; }
+  .lbx-nav { display: none; position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 40px; height: 64px; cursor: pointer; background: rgba(6, 24, 63, .78); color: var(--ac, var(--hi)); border: 1px solid var(--ac, var(--hi)); font: 700 26px/1 var(--mono); }
+  .lbx-nav:hover { background: var(--ac, var(--hi)); color: var(--bp); }
+  .lbx-prev { left: 10px; }
+  .lbx-next { right: 10px; }
+  .lbx[data-kind="gallery"] .lbx-nav { display: block; }
+  .lbx-cap { padding: 10px 16px; min-height: 42px; font-size: 12px; color: var(--soft); border-top: 1px solid rgba(255, 255, 255, .18); }
+  .lbx:not([data-kind="gallery"]) .lbx-cap { display: none; }
   .lbx-body .cy { width: 100%; aspect-ratio: 2 / 1; height: auto; }
   .lbx-body .lb { font-size: 13px; left: 16px; bottom: 12px; }
   @media (prefers-reduced-motion: no-preference) { .lbx[open] { animation: lbx-in .22s ease-out; } @keyframes lbx-in { from { opacity: 0; transform: scale(.96); } } }

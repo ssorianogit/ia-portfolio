@@ -6,7 +6,23 @@ type: site
 stack: [Quartz 5, TypeScript, Docker, three.js, Node]
 year: 2026
 draft: false
-cover: platform-notes/cover.webp
+cover: platform-notes/overview-cover.webp
+video: { src: /media/platform-notes/tour.mp4, poster: platform-notes/tour-poster.webp }
+gallery:
+  - { src: platform-notes/startup.webp, title: "Startup cover", caption: "Shown the first time the home page opens in a browser session. It draws the notes as a constellation, one hub per section." }
+  - { src: platform-notes/overview.webp, title: "Overview", caption: "A pulse panel for the week, four KPI tiles with sparklines, pull requests per week, and what needs me." }
+  - { src: platform-notes/kanban.webp, title: "Board, Kanban", caption: "The board is an Obsidian Kanban file. The same data also opens as a table, a calendar and a 3D view." }
+  - { src: platform-notes/skyline.webp, title: "Board, 3D skyline", caption: "One cube per task, with arcs from the day a task was added to the day it was done. A replay builds the board up day by day." }
+  - { src: platform-notes/flow.webp, title: "Board, 3D flow", caption: "The same board as a cumulative flow chart: work added, work in progress and work done." }
+  - { src: platform-notes/atlas.webp, title: "Atlas", caption: "A brand by environment matrix, with a copy button for the command that switches context and a warning when the current one is production." }
+  - { src: platform-notes/status.webp, title: "Status", caption: "Read-only checks: which logins are valid, which repos have unpushed work, which notes hold stale facts." }
+  - { src: platform-notes/docs.webp, title: "All docs", caption: "Every note by section, with tag filters and a switch between cards and an index." }
+  - { src: platform-notes/runbook.webp, title: "A runbook page", caption: "Sections coloured by role, steps as a flow, an outline that follows the scroll and related notes." }
+  - { src: platform-notes/reader.webp, title: "Reader mode", caption: "The same runbook as an e-ink style page: one narrow serif column, flat rules, no motion." }
+  - { src: platform-notes/ai-rtk.webp, title: "AI and RTK", caption: "Spend per day by model, cache hit rate and savings, fed by a script that reads my local session logs." }
+  - { src: platform-notes/diagrams.webp, title: "Diagrams", caption: "Standalone HTML diagrams with live thumbnails, opened full window." }
+  - { src: platform-notes/notes.webp, title: "Sticky notes", caption: "Notes stored one per file, draggable on a desk, numbered by creation." }
+  - { src: platform-notes/terminal.webp, title: "Terminal", caption: "Opened with the backtick key on any page, with ls, cat, grep, wc and stats over the notes." }
 ---
 Runbooks, procedures and incident notes as Markdown, rendered by Quartz 5 and extended with custom page modules. It runs entirely in Docker and listens on localhost only.
 
@@ -60,28 +76,8 @@ Nothing in this project was accepted the first time. It ran in rounds of build, 
 
 ## Media
 
-All of these are real screenshots of the running site, cropped. I left out the startup cover, the board, Atlas, Status and the diagrams, because they show work tickets, account names and hostnames.
+The clip is a 42 second tour. The startup cover and the 3D replay are real captures of the animations, taken frame by frame, and the other pages are screenshots with a slow zoom.
 
-The 3D view of the board: one cube per task, with arcs from the day a task was added to the day it was done.
+All of it comes from a second copy of the site running on invented data. The real site holds work tickets, account names and hostnames, and blurring them would have hidden the very thing these images are for, the design. The copy runs on its own ports, with its own API, so it cannot read my board, my notes or my status files. I wrote a vault of 20 notes under three invented brands (Orion, Helix and Nimbus), a board of 24 tasks, sticky notes, three diagrams, and the status and Atlas data. Before anything was captured, a script scanned all of it for real company, account and host names, and I reviewed every screenshot.
 
-![The 3D skyline view of the board](/media/platform-notes/skyline.webp)
-
-The same board as a cumulative flow chart.
-
-![The 3D flow view of the board](/media/platform-notes/flow.webp)
-
-The four KPI tiles of the overview, with their 12 week sparklines.
-
-![The overview KPI tiles](/media/platform-notes/kpis.webp)
-
-The AI and RTK page, fed by a script that reads my local session logs.
-
-![The AI and RTK dashboard](/media/platform-notes/ai-rtk.webp)
-
-The terminal, opened with the backtick key, running over the notes.
-
-![The terminal over the notes](/media/platform-notes/terminal.webp)
-
-Reader mode on the Nocth note.
-
-![Reader mode on a note](/media/platform-notes/reader.webp)
+The one real thing is the AI usage: the totals, the models and the call counts are mine, with the project and session names replaced. Every frame of the clip carries a DEMO DATA tag, and all the images in the gallery below come from the same invented copy.
